@@ -1,0 +1,19 @@
+<div class="flex">
+  <div class="h-120 w-60 flex justify-center items-center gap-10 p-2 border flex-col text-2xl">
+    <h1 (click)="navigatetodashboard()">home</h1>
+    <h1 (click)="navigatetoapp()">add product</h1>
+    <h1 (click)="navigatetolistoforder()">list of order</h1>
+  </div>
+
+  <div class="h-full w-full">
+    <div class="flex flex-col h-full w-full gap-5 justify-center items-center">
+      <input type="text" [(ngModel)]="product.image"  class="h-15 w-80 border rounded-xl px-2 text-xl" placeholder="choose file no file chosen">
+      <input type="text"  [(ngModel)]="product.name" placeholder="enter pro name" class="h-15 w-80 border rounded-xl">
+      <input type="text" [(ngModel)]="product.price" placeholder="enter pro price" class="h-15 w-80 border rounded-xl">
+      <input type="text" [(ngModel)]="product.quantity" placeholder="enter pro quantity" class="h-15 w-80 border rounded-xl">
+      <input type="text" [(ngModel)]="product.size" placeholder="enter pro size" class="h-15 w-80 border rounded-xl">
+
+      <button class="h-8 w-50 text-white bg-blue-600 rounded-xl" (click)="saveProduct()">submit</button>
+    </div>
+  </div>
+</div>

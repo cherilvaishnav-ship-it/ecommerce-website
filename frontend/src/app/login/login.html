@@ -1,0 +1,26 @@
+@if(isFound){
+  <form #userLogin="ngForm" (ngSubmit)="login( userLogin)">
+    <div class="flex flex-col justify-center items-center w-full gap-8 mt-40">
+
+      <h1 class="text-4xl font-bold">Login</h1>
+      <input type="text" placeholder="Mobile number, username, or email address" class="border rounded-lg h-15 w-120" name="email" ngModel required>
+      <input type="password" placeholder="Password" class="border rounded-lg h-15 w-120" name="password" ngModel required>
+      @if(errorMessage){ <p class="text-red-600">{{errorMessage}}</p> }
+      <button type="submit" class="bg-blue-600 text-white py-2 px-4 border rounded-4xl h-15 w-100 ">Log in</button>
+      <button type="button" class="bg-blue-600 text-white py-2 px-4 border rounded-4xl h-15 w-100" (click)="newAccount()">new account</button>
+    </div>
+  </form>
+}@else {
+  <form #userSignup="ngForm" (ngSubmit)="signup(userSignup)">
+    <div class="flex flex-col justify-center items-center w-full gap-8 mt-40">
+
+      <h1 class="text-4xl font-bold">SIGN UP</h1>
+      <input type="email" placeholder="Mobile number, username, or email address" class="border rounded-lg h-15 w-120" name="email" ngModel required>
+      <input type="password" placeholder="Password" class="border rounded-lg h-15 w-120" name="password" ngModel required>
+      <input type="text" placeholder="Enter your role" class="border rounded-lg h-15 w-120" name="role" ngModel required>
+      <input type="text" placeholder="Enter your name" class="border rounded-lg h-15 w-120" name="name" ngModel required>
+      @if(errorMessage){ <p class="text-red-600">{{errorMessage}}</p> }
+      <button type="submit" class="bg-blue-600 text-white py-2 px-4 border rounded-4xl h-15 w-100">Sign up</button>
+    </div>
+  </form>
+}

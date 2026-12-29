@@ -1,0 +1,12 @@
+@"
+**/node_modules/
+**/dist/
+**/.angular/
+**/.env
+**/.env.*
+!**/.env.example
+*.log
+.vscode/
+.idea/
+coverage/
+"@ | Set-Content -Encoding utf8 .gitignore

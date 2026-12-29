@@ -1,0 +1,49 @@
+{
+  "userlog": [
+    {
+      "email": "cherry",
+      "password": "9632",
+      "role": "seller",
+      "name": "cherry",
+      "id": "_hqNFsdYyeg"
+    },
+    {
+      "email": "cherilvaishanav@gmail.com",
+      "password": "456123",
+      "role": "seller",
+      "name": "raju",
+      "id": "chg7FuqmG8Q"
+    },
+    {
+      "email": "cherilvaishanav@gmail.com",
+      "password": "12354",
+      "role": "seller",
+      "name": "nisha",
+      "id": "VPrg6N2dV4E"
+    },
+    {
+      "email": "cherilvaishanav@gmail.com",
+      "password": "4512",
+      "role": "user",
+      "name": "riya",
+      "id": "LqdbHVaIYhY"
+    },
+    {
+      "email": "priya@123gmail.com",
+      "password": "12345",
+      "role": "seller",
+      "name": "priya",
+      "id": "8N6rklpQCxE"
+    },
+    {
+      "email": "rohan@12gmail.com",
+      "password": "rohan123",
+      "role": "user",
+      "name": "rohan",
+      "id": "MJ5mF-oOo5o"
+    }
+  ],
+  "product":[], 
+  
+  "$schema": "./node_modules/json-server/schema.json"
+}

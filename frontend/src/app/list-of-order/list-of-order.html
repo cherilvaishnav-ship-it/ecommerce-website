@@ -1,0 +1,85 @@
+<div class="flex min-h-screen">
+  <!-- Left Sidebar -->
+  <aside class="w-60 flex flex-col gap-4 p-4 border bg-white text-xl">
+    <button type="button" (click)="navigateToDashboard()" class="text-left cursor-pointer hover:text-blue-600">
+      Home
+    </button>
+    <button type="button" (click)="navigateToAdd()" class="text-left cursor-pointer hover:text-blue-600">
+      Add Product
+    </button>
+    <button type="button" (click)="navigateToListOfOrder()" class="text-left cursor-pointer font-bold text-blue-600">
+      List of Order
+    </button>
+    <button type="button" (click)="navigateToCart()" class="text-left cursor-pointer hover:text-blue-600">
+      Product List
+    </button>
+  </aside>
+
+  <!-- Right Side Content -->
+  <main class="flex-1 p-8 bg-gray-50">
+    <h2 class="text-3xl font-bold mb-6">Manage Products ({{ products.length }})</h2>
+
+    <!-- Edit Form -->
+    @if (editingProduct) {
+      <div class="bg-white p-6 rounded-xl shadow-md mb-8 border-2 border-blue-500">
+        <h3 class="text-xl font-bold mb-4 text-blue-600">
+          Edit Product: {{ editingProduct.name }}
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input type="text" [(ngModel)]="editingProduct.image" placeholder="Image URL" class="border p-2 rounded-lg" />
+          <input type="text" [(ngModel)]="editingProduct.name" placeholder="Product Name" class="border p-2 rounded-lg" />
+          <input type="text" [(ngModel)]="editingProduct.price" placeholder="Price" class="border p-2 rounded-lg" />
+          <input type="text" [(ngModel)]="editingProduct.quantity" placeholder="Quantity" class="border p-2 rounded-lg" />
+          <input type="text" [(ngModel)]="editingProduct.size" placeholder="Size" class="border p-2 rounded-lg" />
+        </div>
+
+        <div class="flex gap-4 mt-4">
+          <button type="button" (click)="saveUpdate()" class="bg-green-600 text-white px-6 py-2 rounded-lg font-semibold cursor-pointer">
+            Save Changes
+          </button>
+          <button type="button" (click)="cancelEdit()" class="bg-gray-400 text-white px-6 py-2 rounded-lg font-semibold cursor-pointer">
+            Cancel
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- Products Table -->
+    <div class="bg-white rounded-xl shadow overflow-hidden">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-gray-200 text-gray-700 uppercase text-sm">
+            <th class="p-4">Image</th>
+            <th class="p-4">Name</th>
+            <th class="p-4">Price</th>
+            <th class="p-4">Qty</th>
+            <th class="p-4">Size</th>
+            <th class="p-4">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of products; track item._id ?? item.id ?? $index) {
+            <tr class="border-b hover:bg-gray-50">
+              <td class="p-4">
+                <img [src]="item.image" [alt]="item.name" class="h-16 w-16 object-cover rounded-lg border" />
+              </td>
+              <td class="p-4 font-bold">{{ item.name }}</td>
+              <td class="p-4 text-green-600 font-semibold">{{ item.price }}</td>
+              <td class="p-4">{{ item.quantity }}</td>
+              <td class="p-4">{{ item.size }}</td>
+              <td class="p-4 flex gap-2">
+                <button type="button" (click)="startEdit(item)" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-lg cursor-pointer">
+                  Edit
+                </button>
+                <button type="button" (click)="deleteItem(item)" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-lg cursor-pointer">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
