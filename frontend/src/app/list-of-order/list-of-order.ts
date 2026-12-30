@@ -71,7 +71,7 @@ export class ListOfOrder implements OnInit {
       return;
     }
 
-    this.service.updateProduct(productId, this.editingProduct).subscribe({
+    this.service.updateProduct(productId, ).subscribe({
       next: () => {
         alert('Product update ho gaya!');
         this.editingProduct = null;
