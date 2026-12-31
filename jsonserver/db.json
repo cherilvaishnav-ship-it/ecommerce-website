@@ -47,6 +47,19 @@
 
   ], 
   
+  "addcart":[
+
+  ],
+
+  "listoforder":[
+
+  ],
+
+  "getpro":[
+
+  ],
+
+  
   
   "$schema": "./node_modules/json-server/schema.json"
 }

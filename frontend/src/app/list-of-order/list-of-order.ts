@@ -2,7 +2,7 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Data } from '../service/data'; 
+import { Data } from '../service/data';
 
 export interface Product {
   _id?: string;
@@ -32,7 +32,7 @@ export class ListOfOrder implements OnInit {
     private router: Router,
     private service: Data,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.route.queryParams.subscribe((params) => {
@@ -53,25 +53,20 @@ export class ListOfOrder implements OnInit {
       error: (err) => console.error('Failed to load products:', err)
     });
   }
-
   startEdit(item: Product): void {
     this.editingProduct = { ...item };
   }
-
   cancelEdit(): void {
     this.editingProduct = null;
   }
-
   saveUpdate(): void {
     if (!this.editingProduct) return;
-
     const productId = this.editingProduct._id ?? this.editingProduct.id;
     if (!productId) {
       console.error('Product ID missing');
       return;
     }
-
-    this.service.updateProduct(productId, ).subscribe({
+    this.service.updateProduct(productId,this.editingProduct).subscribe({
       next: () => {
         alert('Product update ho gaya!');
         this.editingProduct = null;
@@ -80,11 +75,9 @@ export class ListOfOrder implements OnInit {
       error: (err) => console.error('Update failed:', err)
     });
   }
-
   deleteItem(item: Product): void {
     const productId = item._id ?? item.id;
     if (!productId) return;
-
     if (confirm('Kya aap sach mein is product ko delete karna chahte hain?')) {
       this.service.deleteProduct(productId).subscribe({
         next: () => {
@@ -95,19 +88,15 @@ export class ListOfOrder implements OnInit {
       });
     }
   }
-
   navigateToDashboard(): void {
     this.router.navigate(['/dashboard'], { queryParams: { sellerid: this.sellerId } });
   }
-
   navigateToAdd(): void {
     this.router.navigate(['/add'], { queryParams: { sellerid: this.sellerId } });
   }
-
   navigateToListOfOrder(): void {
     this.router.navigate(['/list-of-order'], { queryParams: { sellerid: this.sellerId } });
   }
-
   navigateToCart(): void {
     this.router.navigate(['/product-list'], { queryParams: { sellerid: this.sellerId } });
   }
