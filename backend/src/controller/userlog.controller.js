@@ -1,40 +1,41 @@
 import mongoose from "mongoose";
 import UserLog from "../models/userlog.models.js";
 
-// Never include a stored password in API responses.
 const userLogFields = "-password";
 
-export const getUserLogs = async (req, res) => {
-    const userLogs = await UserLog.find().select(userLogFields).sort({ _id: -1 });
-    return res.status(200).json({ success: true, count: userLogs.length, userLogs });
+export const getUserlogs = async (req, res) => {
+  const { email, password } = req.query;
+  const filter = {};
+  if (email) filter.email = email;
+  if (password) filter.password = password;
+
+  const userlogs = await UserLog.find(filter).select(userLogFields).sort({ _id: -1 });
+  return res.status(200).json(userlogs);
 };
 
-export const getUserLogById = async (req, res) => {
-    const { id } = req.params;
-    if (!mongoose.isValidObjectId(id)) {
-        return res.status(400).json({ success: false, message: "Invalid user log id" });
-    }
+export const getUserlogById = async (req, res) => {
+  const { id } = req.params;
+  if (!mongoose.isValidObjectId(id)) {
+    return res.status(400).json({ success: false, message: "Invalid user log id" });
+  }
 
-    const userLog = await UserLog.findById(id).select(userLogFields);
-    if (!userLog) {
-        return res.status(404).json({ success: false, message: "User log not found" });
-    }
+  const userlog = await UserLog.findById(id).select(userLogFields);
+  if (!userlog) {
+    return res.status(404).json({ success: false, message: "User log not found" });
+  }
 
-    return res.status(200).json({ success: true, userLog });
+  return res.status(200).json({ success: true, userlog });
 };
 
-export const createUserLog = async (req, res) => {
-    const { email, password, role, name } = req.body ?? {};
-    const userLog = await UserLog.create({ email, password, role, name });
+export const createUserlog = async (req, res) => {
+  const { email, password, role, name } = req.body ?? {};
+  const userlog = await UserLog.create({ email, password, role, name });
 
-    return res.status(201).json({
-        success: true,
-        message: "User log created successfully",
-        userLog: {
-            _id: userLog._id,
-            email: userLog.email,
-            role: userLog.role,
-            name: userLog.name,
-        },
-    });
+  return res.status(201).json({
+    _id: userlog._id,
+    id: userlog._id,
+    email: userlog.email,
+    role: userlog.role,
+    name: userlog.name,
+  });
 };

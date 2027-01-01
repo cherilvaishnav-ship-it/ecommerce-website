@@ -1,10 +1,10 @@
 import express from "express";
-import { getUserLogs, getUserlogById, createUserLog } from "../controller/userlog.controller.js";
+import { getUserlogs, getUserlogById, createUserlog } from "../controller/userlog.controller.js";
 
 const userRoute = express.Router();
 
-userRoute.get("/", getUserLogs);
+userRoute.get("/", getUserlogs);
 userRoute.get("/:id", getUserlogById);
-userRoute.post("/", createUserLog);
+userRoute.post("/", createUserlog);
 
 export default userRoute;
