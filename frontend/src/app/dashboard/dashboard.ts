@@ -1,48 +1,44 @@
-import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
-  imports: [],
   selector: 'app-dashboard',
-  styleUrl: './dashboard.css',
+  standalone: true,
+  imports: [],
   templateUrl: './dashboard.html',
+  styleUrl: './dashboard.css',
 })
-export class Dashboard {
-  constructor(private router: ActivatedRoute, private route: Router) { }
-  sellerid: any
+export class Dashboard implements OnInit {
+  constructor(private router: ActivatedRoute, private route: Router) {}
+  sellerId: any;
 
   ngOnInit() {
-    this.router.queryParams.subscribe(val => {
-      this.sellerid = val['sellerid']
-    })
+    this.router.queryParams.subscribe((val) => {
+      this.sellerId = val['sellerId'] || val['sellerid'] || '';
+    });
   }
+
   navigatetoproducts() {
-    this.route.navigate(['/list-pro'], {
-      queryParams: {
-        sellerid: this.sellerid
-      }
-    })
+    this.route.navigate(['/list-of-order'], {
+      queryParams: { sellerId: this.sellerId },
+    });
   }
 
-  navigatetodashboard(){
-this.route.navigate(['/home'],{
-  queryParams:{
-    sellerid:this.sellerid
+  navigatetoDashboard() {
+    this.route.navigate(['/dashboard'], {
+      queryParams: { sellerId: this.sellerId },
+    });
   }
 
-})
-  }  
-navigatetoadd(){
-this.route.navigate(['/add'],{
-  queryParams:{
-    sellerid:this.sellerid
+  navigatetoadd() {
+    this.route.navigate(['/add'], {
+      queryParams: { sellerId: this.sellerId },
+    });
   }
-})
-}        
-navigatetolistoforder(){
-this.route.navigate(['/list of order'],{
 
-})
-}
+  navigatetolistoforder() {
+    this.route.navigate(['/list-of-order'], {
+      queryParams: { sellerId: this.sellerId },
+    });
+  }
 }
