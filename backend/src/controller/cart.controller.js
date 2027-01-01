@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import Cart from "../models/cart.model.js";
+import Cart from "../models/cart.models.js";
 
 export const getCarts = async (req, res) => {
     const carts = await Cart.find().sort({ _id: -1 });

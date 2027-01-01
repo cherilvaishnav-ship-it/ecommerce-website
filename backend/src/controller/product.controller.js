@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import Product from "../models/product.model.js";
+import Product from "../models/product.models.js";
 
 export const getProducts = async (req, res) => {
     const products = await Product.find().sort({ _id: -1 });

@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import UserLog from "../models/userlog.model.js";
+import UserLog from "../models/userlog.models.js";
 
 // Never include a stored password in API responses.
 const userLogFields = "-password";
