@@ -5,7 +5,7 @@ import {
     createProduct,
     updateProduct,
     deleteProduct,
-} from "../controllers/product.controller.js";
+} from "../controller/product.controller.js";
 
 const productRoute = express.Router();
 
